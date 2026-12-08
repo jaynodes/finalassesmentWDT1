@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RenewIT Solutions | Used &amp; Refurbished Laptops in Navi Mumbai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- Sticky Header and Navigation -->
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="#home" class="brand-logo">
+                <img src="./images/renewit-logo.png" alt="RenewIT Solutions logo" width="160" height="48">
+            </a>
+
+            <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                Menu
+            </button>
+
+            <nav class="site-nav" aria-label="Primary navigation">
+                <ul id="nav-links" class="nav-links">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#laptops" class="nav-link">Laptops</a></li>
+                    <li><a href="#compare" class="nav-link">Compare</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="tel:+919920666489" class="nav-cta">Call Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section (Z-Pattern Visual Hierarchy) -->
+        <section id="home" class="hero-section">
+            <div class="container hero-layout">
+                <div class="hero-text">
+                    <span class="hero-tag">Kopar Khairane, Navi Mumbai</span>
+                    <h1>Refurbished Laptops Tested for Real Work</h1>
+                    <p class="readable-text">
+                        Browse current stock, filter by RAM, storage, and GPU, and shortlist the right laptop before you message or visit RenewIT Solutions.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#laptops" class="btn-primary">Browse Laptops</a>
+                        <a href="https://wa.me/message/TPRFRSMKCTCFE1" target="_blank" rel="noopener noreferrer" class="btn-secondary">Chat on WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="hero-box">
+                    <h2>Why Check Stock Here First?</h2>
+                    <ul class="hero-list">
+                        <li>Filter laptops by RAM, SSD storage, and graphics type in one click.</li>
+                        <li>Sort models from lowest to highest price to match your budget.</li>
+                        <li>Compare specifications clearly before contacting the shop.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Laptop Stock Catalog Section (4 SKUs per row on desktop) -->
+        <section id="laptops" class="catalog-section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Available Laptop Stock</h2>
+                    <p class="readable-text">
+                        Select your preferred specifications below to narrow down matching models from our current RenewIT Solutions inventory.
+                    </p>
+                </div>
+
+                <!-- Filter and Sort Controls -->
+                <div class="filter-panel">
+                    <div class="filter-group">
+                        <span class="filter-label">RAM Size</span>
+                        <div class="filter-buttons" id="ram-filters">
+                            <button type="button" class="filter-btn active" data-ram="all">All</button>
+                            <button type="button" class="filter-btn" data-ram="8">8 GB</button>
+                            <button type="button" class="filter-btn" data-ram="16">16 GB</button>
+                            <button type="button" class="filter-btn" data-ram="32">32 GB</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <span class="filter-label">Storage Size</span>
+                        <div class="filter-buttons" id="storage-filters">
+                            <button type="button" class="filter-btn active" data-storage="all">All</button>
+                            <button type="button" class="filter-btn" data-storage="256">256 GB</button>
+                            <button type="button" class="filter-btn" data-storage="512">512 GB</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <span class="filter-label">GPU Type</span>
+                        <div class="filter-buttons" id="gpu-filters">
+                            <button type="button" class="filter-btn active" data-gpu="all">All</button>
+                            <button type="button" class="filter-btn" data-gpu="integrated">Integrated</button>
+                            <button type="button" class="filter-btn" data-gpu="dedicated">Dedicated</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <span class="filter-label">Sort by Price</span>
+                        <div class="filter-buttons" id="sort-buttons">
+                            <button type="button" class="filter-btn active" data-sort="default">Featured</button>
+                            <button type="button" class="filter-btn" data-sort="low-high">Low to High</button>
+                            <button type="button" class="filter-btn" data-sort="high-low">High to Low</button>
+                            <button type="button" id="reset-filters" class="reset-btn">Reset All</button>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="results-count" class="results-count">Showing 16 of 16 laptops</p>
+                <p id="no-results" class="no-results hidden">No laptops match these exact filters. Click "Reset All" to see all models.</p>
+
+                <!-- 4-Column Product Grid (4x4 = 16 Real SKUs) -->
+                <div id="laptop-grid" class="laptop-grid">
+                    <article class="laptop-card" data-ram="32" data-storage="512" data-gpu="dedicated" data-price="75000" data-order="1">
+                        <img src="./images/dell-precision-5560.jpg" alt="Dell Precision 5560 workstation laptop" class="card-img">
+                        <div class="card-body">
+                            <span class="card-badge">Workstation · RTX GPU</span>
+                            <h3>Dell Precision 5560</h3>
+                            <p class="card-cpu">Intel Core i9-11th Gen (1195H, 8 Core)</p>
+                            <ul class="spec-list">
+                                <li><strong>RAM:</strong> 32 GB PC4</li>
+                                <li><strong>Storage:</strong> 512 GB SSD</li>
+                                <li><strong>GPU:</strong> NVIDIA RTX A2000 4 GB</li>
+                                <li><strong>Display:</strong> 15.6" UltraSharp FHD+</li>
+                            </ul>
+                            <div class="card-footer">
+                                <span class="card-price">Rs. 75,000</span>
+                                <a href="#contact" class="btn-card enquire-btn" data-model="Dell Precision 5560 (Rs. 75,000)">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="laptop-card" data-ram="32" data-storage="512" data-gpu="integrated" data-price="57500" data-order="2">
+                        <img src="./images/lenovo-t14s-gen4.jpg" alt="Lenovo ThinkPad T14s Gen 4 laptop" class="card-img">
+                        <div class="card-body">
+                            <span class="card-badge">New Condition · AI Ready</span>
+                            <h3>Lenovo ThinkPad T14s Gen 4</h3>
+                            <p class="card-cpu">AMD Ryzen 7 PRO 7840U</p>
+                            <ul class="spec-list">
+                                <li><strong>RAM:</strong> 32 GB DDR5</li>
+                                <li><strong>Storage:</strong> 512 GB SSD</li>
+                                <li><strong>GPU:</strong> AMD Radeon 780M (Integrated)</li>
+                                <li><strong>Display:</strong> 14.0" FHD · Lenovo Warranty</li>
+                            </ul>
+                            <div class="card-footer">
+                                <span class="card-price">Rs. 57,500</span>
+                                <a href="#contact" class="btn-card enquire-btn" data-model="Lenovo ThinkPad T14s Gen 4 (Rs. 57,500)">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="laptop-card" data-ram="16" data-storage="512" data-gpu="integrated" data-price="49000" data-order="3">
+                        <img src="./images/lenovo-e14-gen6.jpg" alt="Lenovo ThinkPad E14 Gen 6 laptop" class="card-img">
+                        <div class="card-body">
+                            <span class="card-badge">1 Year Lenovo Warranty</span>
+                            <h3>Lenovo ThinkPad E14 Gen 6</h3>
+                            <p class="card-cpu">AMD Ryzen 7 PRO 7735U</p>
+                            <ul class="spec-list">
+                                <li><strong>RAM:</strong> 16 GB</li>
+                                <li><strong>Storage:</strong> 512 GB SSD</li>
+                                <li><strong>GPU:</strong> AMD Radeon (Integrated)</li>
+                                <li><strong>Display:</strong> 14.0" Screen</li>
+                            </ul>
+                            <div class="card-footer">
+                                <span class="card-price">Rs. 49,000</span>
+                                <a href="#contact" class="btn-card enquire-btn" data-model="Lenovo ThinkPad E14 Gen 6 (Rs. 49,000)">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="laptop-card" data-ram="32" data-storage="512" data-gpu="integrated" data-price="44500" data-order="4">
+                        <img src="./images/lenovo-t14s-gen2.jpg" alt="Lenovo ThinkPad T14s Gen 2 laptop" class="card-img">
+                        <div class="card-body">
+                            <span class="card-badge">Heavy Multitasking</span>
+                            <h3>Lenovo ThinkPad T14s Gen 2</h3>
+                            <p class="card-cpu">Intel Core i7-11th Gen</p>
+                            <ul class="spec-list">
+                                <li><strong>RAM:</strong> 32 GB</li>
+                                <li><strong>Storage:</strong> 512 GB SSD</li>
+                                <li><strong>GPU:</strong> Integrated Graphics</li>
+                                <li><strong>Display:</strong> 14.0" FHD · Backlit KB</li>
+                            </ul>
+                            <div class="card-footer">
+                                <span class="card-price">Rs. 44,500</span>
+                                <a href="#contact" class="btn-card enquire-btn" data-model="Lenovo ThinkPad T14s Gen 2 (Rs. 44,500)">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="laptop-card" data-ram="16" data-storage="512" data-gpu="integrated" data-price="44500" data-order="5">
+                        <img src="./images/lenovo-e14-gen5.jpg" alt="Lenovo ThinkPad E14 Gen 5 laptop" class="card-img">
+                        <div class="card-body">
+                            <span class="card-badge">4M Lenovo Warranty</span>
+                            <h3>Lenovo ThinkPad E14 Gen 5</h3>
+                            <p class="card-cpu">AMD Ryzen 7 7730U</p>
+                            <ul class="spec-list">
+                                <li><strong>RAM:</strong> 16 GB DDR4</li>
+                                <li><strong>Storage:</strong> 512 GB SSD</li>
+                                <li><strong>GPU:</strong> AMD Radeon (Integrated)</li>
+                                <li><strong>Display:</strong> 14.0" FHD · Backlit KB</li>
+                            </ul>
+                            <div class="card-footer">
+                                <span class="card-price">Rs. 44,500</span>
+                                <a href="#contact" class="btn-card enquire-btn" data-model="Lenovo ThinkPad E14 Gen 5 (Rs. 44,500)">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="laptop-card" data-ram="16" data-storage="512" data-gpu="integrated" data-price="41500" data-order="6">
+                        <img src="./images/lenovo-x1-carbon-g9.jpg" alt="Lenovo ThinkPad X1 Carbon Gen 9 laptop" class="card-img">
+                        <div class="card-body">
+                            <span class="card-badge">Executive Ultrabook</span>
+                            <h3>Lenovo X1 Carbon Gen 9</h3>
+                            <p class="card-cpu">Intel Core i7-11th Gen</p>
+                            <ul class="spec-list">
+                                <li><strong>RAM:</strong> 16 GB</li>
+                                <li><strong>Storage:</strong> 512 GB SSD</li>
+                                <li><strong>GPU:</strong> Integrated Graphics</li>
+                                <li><strong>Display:</strong> 14.0" FHD · Backlit KB</li>
+                            </ul>
+                            <div class="card-footer">
+                                <span class="card-price">Rs. 41,500</span>
+                                <a href="#contact" class="btn-card enquire-btn" data-model="Lenovo X1 Carbon Gen 9 (Rs. 41,500)">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="laptop-card" data-ram="8" data-storage="256" data-gpu="dedicated" data-price="35000" data-order="7">
+                        <img src="./images/dell-precision-3560.jpg" alt="Dell Precision 3560 workstation laptop" class="card-img">
+                        <div class="card-body">
+                            <span class="card-badge">Workstation · NVIDIA GPU</span>
+                            <h3>Dell Precision 3560</h3>
+                            <p class="card-cpu">Intel Core i7-11th Gen</p>
+                            <ul class="spec-list">
+                                <li><strong>RAM:</strong> 8 GB</li>
+                                <li><strong>Storage:</strong> 256 GB SSD</li>
+                                <li><strong>GPU:</strong> NVIDIA T500 2 GB DDR6</li>
+                                <li><strong>Display:</strong> 15.6" FHD · Backlit KB</li>
+                            </ul>
+                            <div class="card-footer">
+                                <span class="card-price">Rs. 35,000</span>
+                                <a href="#contact" class="btn-card enquire-btn" data-model="Dell Precision 3560 (Rs. 35,000)">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="laptop-card" data-ram="16" data-storage="256" data-gpu="integrated" data-price="35000" data-order="8">
+                        <img src="./images/hp-elitebook-830-g8.jpg" alt="HP EliteBook 830 G8 laptop" class="card-img">
+                        <div class="card-body">
+                            <span class="card-badge">HP Premium Series</span>
+                            <h3>HP EliteBook 830 G8</h3>
+                            <p class="card-cpu">Intel Core i7-11th Gen</p>
+                            <ul class="spec-list">
+                                <li><strong>RAM:</strong> 16 GB</li>
+                                <li><strong>Storage:</strong> 256 GB SSD</li>
+                                <li><strong>GPU:</strong> Integrated Graphics</li>
+                                <li><strong>Display:</strong> 13.3" FHD · Backlit KB</li>
+                            </ul>
+                            <div class="card-footer">
+                                <span class="card-price">Rs. 35,000</span>
+                                <a href="#contact" class="btn-card enquire-btn" data-model="HP EliteBook 830 G8 (Rs. 35,000)">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="laptop-card" data-ram="8" data-storage="256" data-gpu="integrated" data-price="34500" data-order="9">
+                        <img src="./images/dell-latitude-5430.jpg" alt="Dell Latitude 5430 laptop" class="card-img">
+                        <div class="card-body">
+                            <span class="card-badge">12th Gen Business</span>
+                            <h3>Dell Latitude 5430</h3>
+                            <p class="card-cpu">Intel Core i5-12th Gen</p>
+                            <ul class="spec-list">
+                                <li><strong>RAM:</strong> 8 GB</li>
+                                <li><strong>Storage:</strong> 256 GB SSD</li>
+                                <li><strong>GPU:</strong> Integrated Graphics</li>
+                                <li><strong>Display:</strong> 14.0" FHD · Backlit KB</li>
+                            </ul>
+                            <div class="card-footer">
+                                <span class="card-price">Rs. 34,500</span>
+                                <a href="#contact" class="btn-card enquire-btn" data-model="Dell Latitude 5430 (Rs. 34,500)">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="laptop-card" data-ram="8" data-storage="256" data-gpu="integrated" data-price="32500" data-order="10">
+                        <img src="./images/hp-zbook-firefly-15-g8.jpg" alt="HP ZBook Firefly 15 G8 laptop" class="card-img">
+                        <div class="card-body">
+                            <span class="card-badge">HP ZBook Series</span>
+                            <h3>HP ZBook Firefly 15 G8</h3>
+                            <p class="card-cpu">Intel Core i5-11th Gen</p>
+                            <ul class="spec-list">
+                                <li><strong>RAM:</strong> 8 GB</li>
+                                <li><strong>Storage:</strong> 256 GB SSD</li>
+                                <li><strong>GPU:</strong> Integrated Graphics</li>
+                                <li><strong>Display:</strong> 15.6" FHD · Numeric KB</li>
+                            </ul>
+                            <div class="card-footer">
+                                <span class="card-price">Rs. 32,500</span>
+                                <a href="#contact" class="btn-card enquire-btn" data-model="HP ZBook Firefly 15 G8 (Rs. 32,500)">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="laptop-card" data-ram="16" data-storage="512" data-gpu="dedicated" data-price="31500" data-order="11">
+                        <img src="./images/dell-precision-7530.jpg" alt="Dell Precision 7530 workstation laptop" class="card-img">
+                        <div class="card-body">
+                            <span class="card-badge">CAD &amp; 4GB GPU</span>
+                            <h3>Dell Precision 7530</h3>
+                            <p class="card-cpu">Intel Core i7-8th Gen (8850H, 6 Core)</p>
+                            <ul class="spec-list">
+                                <li><strong>RAM:</strong> 16 GB (4 Slots)</li>
+                                <li><strong>Storage:</strong> 512 GB NVMe SSD</li>
+                                <li><strong>GPU:</strong> NVIDIA P2000 4 GB</li>
+                                <li><strong>Display:</strong> 15.6" FHD</li>
+                            </ul>
+                            <div class="card-footer">
+                                <span class="card-price">Rs. 31,500</span>
+                                <a href="#contact" class="btn-card enquire-btn" data-model="Dell Precision 7530 (Rs. 31,500)">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="laptop-card" data-ram="16" data-storage="512" data-gpu="integrated" data-price="31500" data-order="12">
+                        <img src="./images/lenovo-t14-gen2.jpg" alt="Lenovo ThinkPad T14 Gen 2 laptop" class="card-img">
+                        <div class="card-body">
+                            <span class="card-badge">Coding &amp; Office</span>
+                            <h3>Lenovo ThinkPad T14 Gen 2</h3>
+                            <p class="card-cpu">AMD Ryzen 5 Pro 5650U</p>
+                            <ul class="spec-list">
+                                <li><strong>RAM:</strong> 16 GB DDR4</li>
+                                <li><strong>Storage:</strong> 512 GB SSD</li>
+                                <li><strong>GPU:</strong> AMD Radeon (Integrated)</li>
+                                <li><strong>Display:</strong> 14.0" FHD</li>
+                            </ul>
+                            <div class="card-footer">
+                                <span class="card-price">Rs. 31,500</span>
+                                <a href="#contact" class="btn-card enquire-btn" data-model="Lenovo ThinkPad T14 Gen 2 (Rs. 31,500)">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="laptop-card" data-ram="16" data-storage="256" data-gpu="integrated" data-price="30500" data-order="13">
+                        <img src="./images/lenovo-t14-gen1.jpg" alt="Lenovo ThinkPad T14 Gen 1 laptop" class="card-img">
+                        <div class="card-body">
+                            <span class="card-badge">Programming</span>
+                            <h3>Lenovo ThinkPad T14 Gen 1</h3>
+                            <p class="card-cpu">Intel Core i7-10th Gen</p>
+                            <ul class="spec-list">
+                                <li><strong>RAM:</strong> 16 GB</li>
+                                <li><strong>Storage:</strong> 256 GB SSD</li>
+                                <li><strong>GPU:</strong> Integrated Graphics</li>
+                                <li><strong>Display:</strong> 14.0" FHD · Backlit KB</li>
+                            </ul>
+                            <div class="card-footer">
+                                <span class="card-price">Rs. 30,500</span>
+                                <a href="#contact" class="btn-card enquire-btn" data-model="Lenovo ThinkPad T14 Gen 1 (Rs. 30,500)">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="laptop-card" data-ram="8" data-storage="256" data-gpu="integrated" data-price="29000" data-order="14">
+                        <img src="./images/dell-latitude-5420.jpg" alt="Dell Latitude 5420 laptop" class="card-img">
+                        <div class="card-body">
+                            <span class="card-badge">Business Series</span>
+                            <h3>Dell Latitude 5420</h3>
+                            <p class="card-cpu">Intel Core i5-11th Gen</p>
+                            <ul class="spec-list">
+                                <li><strong>RAM:</strong> 8 GB</li>
+                                <li><strong>Storage:</strong> 256 GB SSD</li>
+                                <li><strong>GPU:</strong> Integrated Graphics</li>
+                                <li><strong>Display:</strong> 14.0" FHD · Backlit KB</li>
+                            </ul>
+                            <div class="card-footer">
+                                <span class="card-price">Rs. 29,000</span>
+                                <a href="#contact" class="btn-card enquire-btn" data-model="Dell Latitude 5420 (Rs. 29,000)">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="laptop-card" data-ram="8" data-storage="512" data-gpu="integrated" data-price="24000" data-order="15">
+                        <img src="./images/acer-aspire-lite.jpg" alt="Acer Aspire Lite AL 15-52 laptop" class="card-img">
+                        <div class="card-body">
+                            <span class="card-badge">Metal Body · 12th Gen</span>
+                            <h3>Acer Aspire Lite AL15-52</h3>
+                            <p class="card-cpu">Intel Core i3-12th Gen</p>
+                            <ul class="spec-list">
+                                <li><strong>RAM:</strong> 8 GB</li>
+                                <li><strong>Storage:</strong> 512 GB NVMe SSD</li>
+                                <li><strong>GPU:</strong> Integrated Graphics</li>
+                                <li><strong>Display:</strong> 15.6" FHD · Type-C</li>
+                            </ul>
+                            <div class="card-footer">
+                                <span class="card-price">Rs. 24,000</span>
+                                <a href="#contact" class="btn-card enquire-btn" data-model="Acer Aspire Lite AL15-52 (Rs. 24,000)">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="laptop-card" data-ram="8" data-storage="256" data-gpu="integrated" data-price="18000" data-order="16">
+                        <img src="./images/hp-elitebook-840-g3.jpg" alt="HP EliteBook 840 G3 laptop" class="card-img">
+                        <div class="card-body">
+                            <span class="card-badge">Budget Study &amp; Office</span>
+                            <h3>HP EliteBook 840 G3</h3>
+                            <p class="card-cpu">Intel Core i5-6th Gen</p>
+                            <ul class="spec-list">
+                                <li><strong>RAM:</strong> 8 GB</li>
+                                <li><strong>Storage:</strong> 256 GB SSD</li>
+                                <li><strong>GPU:</strong> Integrated Graphics</li>
+                                <li><strong>Display:</strong> 14.0" Screen · 1M Warranty</li>
+                            </ul>
+                            <div class="card-footer">
+                                <span class="card-price">Rs. 18,000</span>
+                                <a href="#contact" class="btn-card enquire-btn" data-model="HP EliteBook 840 G3 (Rs. 18,000)">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Use-Case Comparison Table -->
+        <section id="compare" class="compare-section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Which Laptop Fits Your Work?</h2>
+                    <p class="readable-text">
+                        Match your daily workload to the recommended RAM, storage, and graphics specification before selecting a model above.
+                    </p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>Use Case</th>
+                                <th>Recommended RAM</th>
+                                <th>Recommended Storage</th>
+                                <th>Graphics (GPU)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Students &amp; Office Tasks</td>
+                                <td>8 GB</td>
+                                <td>256 GB SSD</td>
+                                <td>Integrated</td>
+                            </tr>
+                            <tr>
+                                <td>Coding &amp; Web Development</td>
+                                <td>16 GB</td>
+                                <td>512 GB SSD</td>
+                                <td>Integrated</td>
+                            </tr>
+                            <tr>
+                                <td>Video Editing &amp; Design</td>
+                                <td>16 GB</td>
+                                <td>512 GB SSD</td>
+                                <td>Dedicated</td>
+                            </tr>
+                            <tr>
+                                <td>3D Modelling, CAD &amp; Heavy Multitasking</td>
+                                <td>32 GB</td>
+                                <td>512 GB SSD</td>
+                                <td>Dedicated</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4">Not sure which model fits your software? Message us on WhatsApp with your budget and usage.</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- About and Store Location Section -->
+        <section id="about" class="about-section">
+            <div class="container two-column">
+                <article class="info-card">
+                    <h2>About RenewIT Solutions</h2>
+                    <p class="readable-text">
+                        RenewIT Solutions is a used and refurbished laptop store in Kopar Khairane, Navi Mumbai, run by Mohd Zeeshan Malik. Although the shop has been operating at this location for the past 1 year, the owner brings deep hands-on experience in the refurbished IT market.
+                    </p>
+                    <p class="readable-text">
+                        We focus on transparent specifications so buyers coming from OLX, Facebook, or local referrals can compare models quickly and visit or message with confidence.
+                    </p>
+                    <div class="link-row">
+                        <a href="https://www.olx.in/profile/133160797" target="_blank" rel="noopener noreferrer" class="btn-outline">View OLX Profile</a>
+                        <a href="https://www.facebook.com/RenewIT00/?ref=PROFILE_EDIT_xav_ig_profile_page_web#" target="_blank" rel="noopener noreferrer" class="btn-outline">Visit Facebook Page</a>
+                    </div>
+                </article>
+
+                <article class="info-card">
+                    <h2>Store Location &amp; Hours</h2>
+                    <p class="readable-text">
+                        <strong>Address:</strong> Shop No. 04, Sicily Marvel, Plot No. 51, Near Union Bank, Sector 12B, Kopar Khairane, Navi Mumbai, Maharashtra 400709
+                    </p>
+                    <p class="readable-text">
+                        <strong>Opening Hours:</strong> 10:00 AM – 10:00 PM
+                    </p>
+                    <p class="readable-text">
+                        <strong>Slogan:</strong> Your Trusted IT Partner
+                    </p>
+                    <div class="link-row">
+                        <a href="https://www.google.com/maps/place/RenewIT+Solutions/@19.0972561,73.0081166,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhDWzQNCBlv6rcEXaENvnzz2!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FANWiy9TkOl1dkwZWxRtPjwwkQBn4dc2AySR-szzmo1KBcPkZby0wARcHMuYlXEqdnmSmKn4VqO2aTI4Tma0jePzwsCWU59mhP3_Hx1uYQGoUWJCtTlBHCCY0LvcSeWPR6PWCTQylStPlXIOcJpXS%3Dw224-h298-k-no!7i3000!8i4000!4m9!3m8!1s0x3be7c1140c212851:0xe3ef95f729eafabb!8m2!3d19.0972561!4d73.0081166!10e5!14m1!1BCgIgAQ!16s%2Fg%2F11z92kxcvy?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-primary">Open in Google Maps</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact and Inquiry Section -->
+        <section id="contact" class="contact-section">
+            <div class="container two-column">
+                <div class="contact-details">
+                    <h2>Contact RenewIT Solutions</h2>
+                    <p class="readable-text">
+                        Found a laptop that matches your needs? Call us directly, chat on WhatsApp, or send your inquiry here.
+                    </p>
+                    <ul class="contact-list">
+                        <li><strong>Primary Phone:</strong> <a href="tel:+919920666489">+91 99206 66489</a></li>
+                        <li><strong>Alternate Phone:</strong> <a href="tel:+919930032729">+91 99300 32729</a></li>
+                        <li><strong>Email:</strong> <a href="mailto:info@renewit.co.in">info@renewit.co.in</a></li>
+                    </ul>
+                    <div class="link-row">
+                        <a href="https://wa.me/message/TPRFRSMKCTCFE1" target="_blank" rel="noopener noreferrer" class="btn-primary">Chat on WhatsApp</a>
+                        <a href="tel:+919920666489" class="btn-secondary-dark">Call Store Now</a>
+                    </div>
+                </div>
+
+                <form id="contact-form" class="contact-form" action="mailto:info@renewit.co.in" method="post" enctype="text/plain">
+                    <h3>Send an Inquiry</h3>
+
+                    <label for="customer-name">Full Name</label>
+                    <input type="text" id="customer-name" name="name" required minlength="2" maxlength="60">
+
+                    <label for="customer-email">Email Address</label>
+                    <input type="email" id="customer-email" name="email" required maxlength="80">
+
+                    <label for="customer-phone">Phone Number</label>
+                    <input type="text" id="customer-phone" name="phone" required minlength="10" maxlength="15">
+
+                    <label for="customer-model">Preferred Model or Requirement</label>
+                    <input type="text" id="customer-model" name="model" required minlength="3" maxlength="150">
+
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="contact-whatsapp" name="prefer_whatsapp" value="yes">
+                        <label for="contact-whatsapp">I prefer a reply on WhatsApp</label>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Send Inquiry</button>
+                    <p id="form-status" class="form-status"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo-wrap">
+                    <img src="./images/renewit-logo.png" alt="RenewIT Solutions logo" width="150" height="45">
+                </div>
+                <p>Your Trusted IT Partner — Shop No. 04, Sicily Marvel, Sector 12B, Kopar Khairane, Navi Mumbai 400709.</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#laptops">Laptop Stock</a></li>
+                    <li><a href="#compare">Spec Guide</a></li>
+                    <li><a href="#about">About &amp; Hours</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Connect</h3>
+                <ul class="footer-list">
+                    <li><a href="https://wa.me/message/TPRFRSMKCTCFE1" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+                    <li><a href="https://www.olx.in/profile/133160797" target="_blank" rel="noopener noreferrer">OLX Store</a></li>
+                    <li><a href="https://www.facebook.com/RenewIT00/?ref=PROFILE_EDIT_xav_ig_profile_page_web#" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                    <li><a href="https://www.google.com/maps/place/RenewIT+Solutions/@19.0972561,73.0081166,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhDWzQNCBlv6rcEXaENvnzz2!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FANWiy9TkOl1dkwZWxRtPjwwkQBn4dc2AySR-szzmo1KBcPkZby0wARcHMuYlXEqdnmSmKn4VqO2aTI4Tma0jePzwsCWU59mhP3_Hx1uYQGoUWJCtTlBHCCY0LvcSeWPR6PWCTQylStPlXIOcJpXS%3Dw224-h298-k-no!7i3000!8i4000!4m9!3m8!1s0x3be7c1140c212851:0xe3ef95f729eafabb!8m2!3d19.0972561!4d73.0081166!10e5!14m1!1BCgIgAQ!16s%2Fg%2F11z92kxcvy?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Google Maps</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>&copy; 2026 RenewIT Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>
